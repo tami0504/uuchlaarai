@@ -234,11 +234,14 @@ go.addEventListener('click',async()=>{
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:'Бадмаабазар уучиллаа ❤ — '+pick,_template:'table',_captcha:'false','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,'Мессеж':text()})});
-    const j=await r.json();
-    if(!r.ok||String(j.success)!=='true')throw 0;
+    let j={};try{j=await r.json();}catch(_){}
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
     sentFor=pick;msgEl.textContent='Илгээгдлээ ❤ Тунгалагтамир чамайг хүлээж байна';
   }catch(e){
-    msgEl.textContent='Автоматаар илгээж чадсангүй. Доорх товчоор илгээгээрэй ❤ ('+TO+')';
+    const m=String(e&&e.message||'');
+    if(/activ/i.test(m))msgEl.textContent='Майл хараахан идэвхжээгүй байна. Gmail-ээс FormSubmit-ийн «Activate Form» товчийг дараад дахин оролдоорой. Одоохондоо доорх товчоор илгээж болно ❤';
+    else msgEl.textContent='Автоматаар илгээж чадсангүй. Доорх товчоор илгээгээрэй ❤ ('+TO+')';
+    console.log('FormSubmit:',m);
     mailA.hidden=cpB.hidden=false;
   }
 });
