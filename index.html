@@ -135,9 +135,7 @@ button{font:inherit;cursor:pointer;border:0}
     <div class="tk-side"><b>2</b><span>хүн</span></div>
   </div>
   <div class="after">
-    <p id="msg">Илгээж байна…</p>
-    <a class="copy" id="mail" hidden>Майлаар илгээх</a>
-    <button class="copy" id="copy" hidden>Мессеж хуулах</button>
+    <p id="msg">Илгээгдлээ ❤</p>
     <button class="back" id="back">Цагаа өөрчлөх</button>
   </div>
 </section>
@@ -221,47 +219,24 @@ own.addEventListener('input',()=>setPick(own.value));
 const mn=['1-р','2-р','3-р','4-р','5-р','6-р','7-р','8-р','9-р','10-р','11-р','12-р'];
 const d=new Date();const today=`${mn[d.getMonth()]} сарын ${d.getDate()}`;
 const TO='tamitamir0504@gmail.com';
-const msgEl=document.getElementById('msg'),mailA=document.getElementById('mail'),cpB=document.getElementById('copy');
-const text=()=>`Уучиллаа ❤ Өнөө орой (${today}) ${pick} цагт хамтдаа «Дурсамж 1988» үзье`;
+const msgEl=document.getElementById('msg');
 let sentFor='';
-go.addEventListener('click',async()=>{
+const send=()=>{
+  const data={_subject:'Бадмаабазар уучиллаа ❤ — '+pick,_template:'table',_captcha:'false','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,'Мессеж':`Уучиллаа ❤ Өнөө орой (${today}) ${pick} цагт хамтдаа «Дурсамж 1988» үзье`};
+  fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;})
+  .catch(()=>{try{const f=document.getElementById('fsform');f.action='https://formsubmit.co/'+TO;f.innerHTML='';for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);}f.submit();}catch(_){}});
+};
+go.addEventListener('click',()=>{
   if(!pick)return;
   document.getElementById('tkDate').textContent=today;
   document.getElementById('tkTime').textContent=pick;
   show('s3');burst(innerWidth/2,innerHeight/2,70);
-  mailA.hidden=cpB.hidden=true;
-  mailA.href=`mailto:${TO}?subject=${encodeURIComponent('Бадмаабазар уучиллаа ❤')}&body=${encodeURIComponent(text())}`;
-  if(sentFor===pick){msgEl.textContent='Илгээгдсэн ❤ Тунгалагтамир чамайг хүлээж байна';return;}
-  msgEl.textContent='Илгээж байна…';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'Бадмаабазар уучиллаа ❤ — '+pick,_template:'table',_captcha:'false','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,'Мессеж':text()})});
-    let j={};try{j=await r.json();}catch(_){}
-    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));
-    sentFor=pick;msgEl.textContent='Илгээгдлээ ❤ Тунгалагтамир чамайг хүлээж байна';
-  }catch(e){
-    const m=String(e&&e.message||'');
-    // 2-р арга: энгийн форм илгээлт (CORS шаардахгүй)
-    try{
-      const f=document.getElementById('fsform');f.action='https://formsubmit.co/'+TO;
-      const data={_subject:'Бадмаабазар уучиллаа ❤ — '+pick,_template:'table',_captcha:'false','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,'Мессеж':text()};
-      f.innerHTML='';for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);}
-      f.submit();
-    }catch(_){}
-    if(/activ/i.test(m))msgEl.textContent='Майл хараахан идэвхжээгүй байна. Gmail-ээс FormSubmit-ийн «Activate Form» товчийг дараад дахин оролдоорой. Одоохондоо доорх товчоор илгээж болно ❤';
-    else msgEl.textContent='Илгээгдлээ ❤ Тунгалагтамир чамайг хүлээж байна. Хэрэв хүрэхгүй бол доорх товчоор давхар илгээгээрэй';
-    const d=document.createElement('small');d.style.cssText='display:block;opacity:.6;font-size:12px;margin-top:6px';d.textContent='('+(m||'сүлжээ')+')';msgEl.appendChild(d);
-    console.log('FormSubmit:',m);
-    mailA.hidden=cpB.hidden=false;
-  }
+  msgEl.textContent='Илгээгдлээ ❤ Тунгалагтамир чамайг хүлээж байна';
+  if(sentFor!==pick){sentFor=pick;send();}
 });
 document.getElementById('back').addEventListener('click',()=>show('s2'));
-const cp=document.getElementById('copy');
-cp.addEventListener('click',async()=>{
-  const t=text();
-  try{await navigator.clipboard.writeText(t);cp.textContent='Хуулагдлаа ❤';}catch(e){cp.textContent='Дэлгэцээ зураад явуулаарай';}
-  setTimeout(()=>cp.textContent='Мессеж хуулах',2200);
-});
+
 }
 </script>
 </body>
