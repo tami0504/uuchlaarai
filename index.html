@@ -221,11 +221,12 @@ const d=new Date();const today=`${mn[d.getMonth()]} сарын ${d.getDate()}`;
 const TO='tamitamir0504@gmail.com';
 const msgEl=document.getElementById('msg');
 let sentFor='';
+const KEY='b39e375f-52ad-4ea8-9d70-b6db64cdacbe';
 const send=()=>{
-  const data={_subject:'Бадмаабазар уучиллаа ❤ — '+pick,_template:'table',_captcha:'false','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,'Мессеж':`Уучиллаа ❤ Өнөө орой (${today}) ${pick} цагт хамтдаа «Дурсамж 1988» үзье`};
-  fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;})
-  .catch(()=>{try{const f=document.getElementById('fsform');f.action='https://formsubmit.co/'+TO;f.innerHTML='';for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);}f.submit();}catch(_){}});
+  const data={access_key:KEY,subject:'Бадмаабазар уучиллаа ❤ — '+pick,from_name:'Бадмаабазар','Хариу':'ТИЙМ ❤','Кино':'Дурсамж 1988','Өдөр':today,'Цаг':pick,message:`Уучиллаа ❤ Өнөө орой (${today}) ${pick} цагт хамтдаа «Дурсамж 1988» үзье`};
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  .then(r=>r.json()).then(j=>{if(!j.success)throw 0;})
+  .catch(()=>{try{const f=document.getElementById('fsform');f.action='https://api.web3forms.com/submit';f.innerHTML='';for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);}f.submit();}catch(_){}});
 };
 go.addEventListener('click',()=>{
   if(!pick)return;
